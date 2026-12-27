@@ -72,7 +72,7 @@ jobs:
         run: |
           aws ecs update-service \
             --cluster mini-cicd-cluster \
-            --service mini-cicd-service \
+            --service mini-cicd-service-mf4yfvza \
             --force-new-deployment
 
       - name: Wait for ECS deployment
@@ -80,4 +80,4 @@ jobs:
         run: |
           aws ecs wait services-stable \
             --cluster mini-cicd-cluster \
-            --services mini-cicd-service
+            --services mini-cicd-service-mf4yfvza
