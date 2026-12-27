@@ -67,12 +67,12 @@ jobs:
           docker push $REGISTRY/$REPOSITORY:latest
           docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
 
-      - name: Deploy to Amazon ECS
+            - name: Deploy to Amazon ECS
         if: github.event_name == 'push'
         run: |
           aws ecs update-service \
             --cluster mini-cicd-cluster \
-            --service mini-cicd-service-mf4yfvza \
+            --service mini-cicd-task-service-mf4yfvza \
             --force-new-deployment
 
       - name: Wait for ECS deployment
@@ -80,4 +80,4 @@ jobs:
         run: |
           aws ecs wait services-stable \
             --cluster mini-cicd-cluster \
-            --services mini-cicd-service-mf4yfvza
+            --services mini-cicd-task-service-mf4yfvza
