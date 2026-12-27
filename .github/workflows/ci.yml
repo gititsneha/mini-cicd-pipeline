@@ -19,7 +19,6 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -30,7 +29,6 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest -v
-
 
       - name: Build Docker image
         run: docker build -t mini-cicd-app:latest .
@@ -44,16 +42,6 @@ jobs:
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL,HIGH
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-
-      - name: Login to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v2
 
       - name: Configure AWS credentials
         if: github.event_name == 'push'
@@ -78,6 +66,3 @@ jobs:
           docker tag mini-cicd-app:latest $REGISTRY/$REPOSITORY:$IMAGE_TAG
           docker push $REGISTRY/$REPOSITORY:latest
           docker push $REGISTRY/$REPOSITORY:$IMAGE_TAG
-
-
-
